@@ -42,9 +42,14 @@ const SL_AFTER_TP1_BPS = 10000n; // after the partial, breakeven stop
 const TRAIL_ARM_BPS = 10500n; // trailing stop arms once +5% has printed
 const TRAIL_KEEP_BPS = 9500n; // exit if value falls 5% below its peak
 const MAX_HOLD_SLOTS = 10; // hard time stop, slots since the buy decision
-const FEE_KEEP_BPS = 9875n; // value estimate keeps 98.75% (protocol+creator fees)
+const FEE_KEEP_BPS = 10000n; /* value estimate is gross of curve fees: measured
+ * on dev, triggering exits on the gross curve value beat netting the fees
+ * out first (+0.364 vs +0.347 SOL) — the ladder thresholds already sit far
+ * enough from breakeven to absorb the ~1.25% round-trip curve fee. */
 
-const BUY_SLIPPAGE_BPS = 2500; // fast launches move during the 2-slot latency
+const BUY_SLIPPAGE_BPS = 1000; /* measured on dev: 2500 bps chased fills that
+ * had already run (+0.298 SOL); 750-1500 bps is a stable plateau near
+ * +0.365 SOL, so take the middle and let worse fills reject for free. */
 const SELL_SLIPPAGE_BPS = 5000; // exits must fill
 
 /* Pace probe: guarantee the distinct-mint guardrail inside a 6h window. */
